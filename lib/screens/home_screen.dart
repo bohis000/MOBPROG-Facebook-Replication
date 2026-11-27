@@ -12,9 +12,14 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
+   int _selectedIndex = 0;
   final PageController _pageController = PageController();
-
+  final List<String> _appBarTitles = [
+    'Fisbok',    
+    'Notifications',   
+    'Menu',        
+    'Profile',
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,43 +27,61 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: _appBarTitles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
-          color: fbPrimary,
+          color: fbPrimary, 
           fontFamily: 'Klavika',
           fontWeight: FontWeight.w700,
         ),
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsfeedScreen()],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
           });
         },
+        children: const <Widget>[
+          NewsfeedScreen(),
+          Center(child: Text("Notifications Screen")),
+          Center(child: Text("Menu Screen")),
+          Center(child: Text("Profile Screen")),
+        ],
       ),
+
       bottomNavigationBar: BottomNavigationBar(
         showUnselectedLabels: false,
         showSelectedLabels: false,
-        onTap: _onTappedBar,
+
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+          _pageController.jumpToPage(index);
+        },
+        type: BottomNavigationBarType.fixed,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home'
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
-            label: 'Notifications',
+            label: 'Notifications'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.menu), 
+            label: 'Menu'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person), 
+            label: 'Profile'
           ),
         ],
         selectedItemColor: fbPrimary,
+        unselectedItemColor: Colors.grey,
         currentIndex: _selectedIndex,
       ),
     );
   }
-
-  void _onTappedBar(int value) {
-    setState(() {
-      _selectedIndex = value;
-    });
-    _pageController.jumpToPage(value);
-  }
-}
+ }
