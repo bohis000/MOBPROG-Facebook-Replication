@@ -15,9 +15,8 @@ class _HomeScreenState extends State<HomeScreen> {
    int _selectedIndex = 0;
   final PageController _pageController = PageController();
   final List<String> _appBarTitles = [
-    'Fisbok',    
-    'Notifications',   
-    'Menu',        
+    'fisbok',    
+    'Notifications',      
     'Profile',
   ];
   @override
@@ -44,7 +43,6 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           Center(child: Text("Notifications Screen")),
-          Center(child: Text("Menu Screen")),
           Center(child: Text("Profile Screen")),
         ],
       ),
@@ -68,10 +66,6 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications'
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu), 
-            label: 'Menu'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person), 

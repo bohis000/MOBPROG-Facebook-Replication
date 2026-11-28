@@ -93,49 +93,37 @@ class NewsfeedCard extends StatelessWidget {
                 fit: BoxFit.cover,
               )
             else if (hasImage == true)
-              const Image(image: AssetImage('assets/images/kluwi.jpg')),
+              Container(
+                width: double.infinity,
+                height: ScreenUtil().setHeight(200),
+                color: Colors.grey[300],
+                child: const Center(
+                ),
+              ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 TextButton.icon(
-                  onPressed: () {},
-                  icon: Image.asset(
-                    'assets/icons/like.jpg',
-                    width: ScreenUtil().setSp(16),
-                    height: ScreenUtil().setSp(16),
-                  ),
-                  label: CustomText(
-                    text: numOfLikes.toString(),
-                    fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
-                  ),
-                ),
+                  onPressed: () {
+                    print("Like button pressed");
+                    },
+                    icon: Icon(Icons.thumb_up_alt_outlined, color: Colors.grey, size: 20),
+                    label: Text('${numOfLikes ?? 0}', style: TextStyle(color: Colors.grey)),
+                    ),
                 TextButton.icon(
-                  onPressed: () {},
-                  icon: Image.asset(
-                    'assets/icons/comment_logo.jpg',
-                    width: ScreenUtil().setSp(16),
-                    height: ScreenUtil().setSp(16),
-                  ), 
-                  label:CustomText(
-                  text: 'Comment',
-                  fontSize: ScreenUtil().setSp(12),
-                  color: fbDarkPrimary,
-                ),
-                ),
+                  onPressed: () {
+                    print("Comment button pressed");
+                    },
+                    icon: Icon(Icons.comment_outlined, color: Colors.grey),
+                    label: Text('Comment', style: TextStyle(color: Colors.grey)),
+                    ),
                 TextButton.icon(
-                  onPressed: () {},
-                  icon: Image.asset(
-                    'assets/icons/share_logo.jpg',
-                    width: ScreenUtil().setSp(16),
-                    height: ScreenUtil().setSp(16),
-                  ), 
-                  label: CustomText(
-                    text: 'Share',
-                    fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
-                  ),
-                ),
+                  onPressed: () {
+                    print("Share button pressed");
+                    },
+                    icon: Icon(Icons.share_outlined, color: Colors.grey),
+                    label: Text('Share', style: TextStyle(color: Colors.grey)),
+                    ),
               ],
             ),
             Row(

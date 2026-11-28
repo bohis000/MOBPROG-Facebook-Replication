@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:galabay_mobprog/constants.dart';
 import 'package:galabay_mobprog/screens/newsfeed_screen.dart';
 import 'package:galabay_mobprog/screens/notification_screen.dart';
 
@@ -19,9 +20,13 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'My Social App',
+          title: 'fisbok',
           theme: ThemeData(
-            primarySwatch: Colors.blue,
+            appBarTheme: const AppBarTheme(
+              backgroundColor: fbPrimary,
+              foregroundColor: Colors.black,
+              elevation: 0,
+            ),
             scaffoldBackgroundColor: Colors.grey[200],
           ),
           home: const MainNavigationScreen(),
@@ -47,7 +52,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     Center(child: Text('Profile Screen')),
   ];
 
-  final List<String> _titles = const ['Fisbok', 'Notifications', 'Profile'];
+  final List<String> _titles = const ['fisbok', 'Notifications', 'Profile'];
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +63,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.white,
-        foregroundColor: Colors.blue,
+        foregroundColor: fbPrimary,
         elevation: 0,
       ),
 
@@ -71,7 +76,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           });
         },
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.blue,
+        selectedItemColor: fbPrimary,
         unselectedItemColor: Colors.grey,
         selectedLabelStyle: const TextStyle(fontFamily: 'Roboto'),
         unselectedLabelStyle: const TextStyle(fontFamily: 'Roboto'),

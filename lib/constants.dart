@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-const Color fbPrimary = Color(0xFF0167f8);
-const Color fbSecondary = Color(0xFF003bb3);
-const Color fbDarkPrimary = Color(0xFF021452);
-const Color fbLightPrimary = Color.fromARGB(239, 115, 198, 231);
+const Color fbPrimary = Color.fromRGBO(199, 201, 76, 1);
+const Color fbSecondary = Color.fromARGB(255, 193, 205, 108);
+const Color fbDarkPrimary = Color.fromARGB(255, 60, 59, 23);
+const Color fbLightPrimary = Color.fromARGB(237, 239, 242, 198);
 const Color fbTextColorWhite = Color(0xFFe0f0fd);

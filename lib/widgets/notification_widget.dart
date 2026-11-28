@@ -7,7 +7,7 @@ class NotificationWidget extends StatelessWidget {
 const NotificationWidget({
   super.key, 
   required this.name,
-  required this.post,
+  this.post = '',
   required this.description,
 });
 
@@ -33,6 +33,7 @@ Column(
       color: Colors.black, 
       fontWeight: FontWeight.w800,
       ),
+      if (post.isNotEmpty)
       CustomText (
         text: 'Post: $post',
         fontSize: ScreenUtil().setSp(13),

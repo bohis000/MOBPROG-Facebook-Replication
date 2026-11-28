@@ -36,7 +36,7 @@ class NewsfeedScreen extends StatelessWidget {
         ),
         NewsfeedCard(
           userName: 'Jonel Lou',
-          postContent: 'PM me gawin natin 15k and 5k mo',
+          postContent: 'PM me gawin natin 15k ang 5k mo',
           date: 'November 25, 2026',
           numOfLikes: 1,
           hasImage: false,
