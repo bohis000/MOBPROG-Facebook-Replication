@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:galabay_mobprog/constants.dart';
 import 'package:galabay_mobprog/screens/newsfeed_screen.dart';
 import 'package:galabay_mobprog/screens/notification_screen.dart';
+import 'package:galabay_mobprog/screens/profile_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -49,7 +50,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   final List<Widget> _screens = const [
     NewsfeedScreen(),
     NotificationScreen(),
-    Center(child: Text('Profile Screen')),
+    ProfileScreen(),
   ];
 
   final List<String> _titles = const ['fisbok', 'Notifications', 'Profile'];

@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:galabay_mobprog/widgets/custom_text.dart';
-import '../constants.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -11,8 +10,9 @@ class NewsfeedCard extends StatelessWidget {
   final bool? hasImage;
   final String? profileImage;
   final String? postImage;
+  final String? avatarImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -21,6 +21,7 @@ class NewsfeedCard extends StatelessWidget {
     this.hasImage,
     this.profileImage,
     this.postImage,
+    this.avatarImage,
   });
 
   @override
@@ -86,12 +87,10 @@ class NewsfeedCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            if (postImage != null)
-              Image.asset(
-                postImage!,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              )
+             if (postImage != null && postImage!.isNotEmpty)
+            postImage!.startsWith('http')
+            ? Image.network(postImage!, fit: BoxFit.cover) 
+            : Image.asset(postImage!, fit: BoxFit.cover)
             else if (hasImage == true)
               Container(
                 width: double.infinity,
@@ -126,15 +125,20 @@ class NewsfeedCard extends StatelessWidget {
                     ),
               ],
             ),
-            Row(
-              children: [
-                profileImage != null
-                    ? CircleAvatar(
-                        radius: ScreenUtil().setSp(12),
-                        backgroundImage: AssetImage(profileImage!),
-                      )
-                    : const Icon(Icons.person),
-                SizedBox(width: ScreenUtil().setWidth(10)),
+           Row(
+ children: [
+   avatarImage != null && avatarImage!.isNotEmpty
+   ? CircleAvatar(
+       radius: 20,
+       backgroundImage: avatarImage!.startsWith('http')
+           ? NetworkImage(avatarImage!) as ImageProvider
+           : AssetImage(avatarImage!) as ImageProvider,
+     )
+   : const CircleAvatar(
+       radius: 20,
+       child: Icon(Icons.person), // This is your fallback if image is empty!
+     ),
+   SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(
                     padding: EdgeInsets.fromLTRB(
